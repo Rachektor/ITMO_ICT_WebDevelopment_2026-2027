@@ -1,0 +1,1073 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://rachektor.github.io/ITMO_ICT_WebDevelopment_2026-2027/practice31/">
+      
+      
+        <link rel="prev" href="../lab2/">
+      
+      
+        <link rel="next" href="../practice32/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Практика 3.1 - Веб-программирование — Абулашвили Рамзес, K3339</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#31-django-orm" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href=".." title="Веб-программирование — Абулашвили Рамзес, K3339" class="md-header__button md-logo" aria-label="Веб-программирование — Абулашвили Рамзес, K3339" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование — Абулашвили Рамзес, K3339
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Практика 3.1
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Веб-программирование — Абулашвили Рамзес, K3339" class="md-nav__button md-logo" aria-label="Веб-программирование — Абулашвили Рамзес, K3339" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование — Абулашвили Рамзес, K3339
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1. Работа с сокетами
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР1. Работа с сокетами
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практики Django
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Практики Django
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика 2.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика 2.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика 2.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2. Простой сайт на Django
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР2. Простой сайт на Django
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практики Django REST Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Практики Django REST Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика 3.1
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика 3.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31-32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск практик 3.1 и 3.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Заполнение базы и запросы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика 3.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР3. REST API зоопарка
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР3. REST API зоопарка
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31-32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск практик 3.1 и 3.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Заполнение базы и запросы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="31-django-orm">Практическая работа 3.1. Запросы Django ORM</h1>
+<p>Абулашвили Рамзес, K3339.</p>
+<p>Используются модели проекта об автовладельцах из практики 2.1. Для обратных связей заданы имена <code>cars</code>, <code>licenses</code> и <code>ownerships</code>. Даты начала и окончания владения хранятся в промежуточной модели <code>Ownership</code>.</p>
+<h2 id="31-32">Запуск практик 3.1 и 3.2</h2>
+<p>Обе практики находятся в каталоге <code>simple_drf_project</code>. Для них используется отдельная база PostgreSQL <code>web_lab_3_practice</code> со схемой <code>public</code>. После создания базы рядом с <code>manage.py</code> нужно сохранить локальный файл <code>database.local.json</code> с параметрами подключения.</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;web_lab_3_practice&quot;, &quot;host&quot;: &quot;127.0.0.1&quot;, &quot;port&quot;: 5432,
+  &quot;user&quot;: &quot;postgres&quot;, &quot;password&quot;: &quot;&lt;пароль PostgreSQL&gt;&quot;
+}
+</code></pre>
+<p>В папке проекта выполните следующие команды в активном виртуальном окружении.</p>
+<pre><code class="language-console">python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py orm_practice
+</code></pre>
+<h2 id="_1">Заполнение базы и запросы</h2>
+<p>Команда создаёт шесть владельцев, пять автомобилей, шесть удостоверений и десять записей владения. У каждого владельца один или два автомобиля. Все данные учебные. При повторном запуске команда находит уже созданные записи.</p>
+<p>Во втором задании первый запрос случайно выбирает ID владельца. Второй возвращает экземпляр модели <code>DrivingLicense</code>. Если удостоверений несколько, выбирается последнее выданное, а при совпадении дат — запись с большим ID. В первом задании выводятся все номера. Для сортировки по дате первой выдачи используется <code>Min</code>.</p>
+<pre><code class="language-python">from datetime import date
+
+from django.core.management.base import BaseCommand
+from django.db import transaction
+from django.db.models import Count, Max, Min
+
+from project_first_app.models import Car, CarOwner, DrivingLicense, Ownership
+
+
+class Command(BaseCommand):
+    help = &quot;Создаёт учебные записи и выводит результаты запросов практики 3.1.&quot;
+
+    @transaction.atomic
+    def handle(self, *args, **options):
+        owners, cars = self.create_objects()
+        self.stdout.write(&quot;Задание 1. Созданные владельцы, удостоверения и автомобили&quot;)
+        for owner in CarOwner.objects.filter(pk__in=owners).prefetch_related(&quot;licenses&quot;, &quot;cars&quot;):
+            numbers = &quot;, &quot;.join(sorted(lic.number for lic in owner.licenses.all()))
+            self.stdout.write(f&quot;{owner} | {numbers} | {', '.join(map(str, owner.cars.all()))}&quot;)
+
+        owners = CarOwner.objects.filter(pk__in=owners)
+        cars = Car.objects.filter(pk__in=cars)
+        self.stdout.write(&quot;\nЗадание 2. Фильтрация&quot;)
+        self.show(&quot;Toyota&quot;, cars.filter(brand=&quot;Toyota&quot;))
+        self.show(&quot;Водители по имени Олег&quot;, owners.filter(first_name=&quot;Олег&quot;))
+        owner_id = owners.order_by(&quot;?&quot;).values_list(&quot;pk&quot;, flat=True).first()
+        license_obj = DrivingLicense.objects.filter(owner_id=owner_id).order_by(&quot;-issue_date&quot;, &quot;-pk&quot;).first()
+        self.stdout.write(f&quot;Удостоверение водителя ID {owner_id}: {license_obj}&quot;)
+        self.show(&quot;Владельцы красных машин&quot;, owners.filter(cars__color=&quot;Красный&quot;).distinct())
+        self.show(&quot;Начало владения в 2024 году&quot;, owners.filter(ownerships__start_date__year=2024).distinct())
+
+        self.stdout.write(&quot;\nЗадание 3. Агрегация и аннотация&quot;)
+        oldest = DrivingLicense.objects.filter(owner__in=owners).aggregate(date=Min(&quot;issue_date&quot;))
+        latest = Ownership.objects.filter(car__in=cars, car__model_name=&quot;Corolla&quot;).aggregate(date=Max(&quot;end_date&quot;))
+        self.stdout.write(f&quot;Самая ранняя выдача удостоверения: {oldest['date']}&quot;)
+        self.stdout.write(f&quot;Самая поздняя дата окончания владения Corolla: {latest['date']}&quot;)
+        self.show(&quot;Количество автомобилей каждого владельца&quot;, (
+            f&quot;{owner}: {owner.car_count}&quot; for owner in owners.annotate(car_count=Count(&quot;cars&quot;, distinct=True))
+        ))
+        by_brand = cars.values(&quot;brand&quot;).annotate(car_count=Count(&quot;pk&quot;)).order_by(&quot;brand&quot;)
+        self.show(&quot;Количество автомобилей каждой марки&quot;, (
+            f&quot;{row['brand']}: {row['car_count']}&quot; for row in by_brand
+        ))
+        by_issue = owners.annotate(first_issue=Min(&quot;licenses__issue_date&quot;)).order_by(&quot;first_issue&quot;, &quot;pk&quot;).distinct()
+        self.show(&quot;Владельцы по дате выдачи удостоверения&quot;, (
+            f&quot;{owner}: {owner.first_issue}&quot; for owner in by_issue
+        ))
+
+    def show(self, title, rows):
+        self.stdout.write(f&quot;{title}: {', '.join(map(str, rows))}&quot;)
+
+    def create_objects(self):
+        car_data = [
+            (&quot;М101КС178&quot;, &quot;Toyota&quot;, &quot;Corolla&quot;, &quot;Белый&quot;),
+            (&quot;М102КС178&quot;, &quot;Kia&quot;, &quot;Rio&quot;, &quot;Красный&quot;),
+            (&quot;М103КС178&quot;, &quot;Lada&quot;, &quot;Vesta&quot;, &quot;Серый&quot;),
+            (&quot;М104КС178&quot;, &quot;Toyota&quot;, &quot;Camry&quot;, &quot;Чёрный&quot;),
+            (&quot;М105КС178&quot;, &quot;Lada&quot;, &quot;Granta&quot;, &quot;Красный&quot;),
+        ]
+        cars = [
+            Car.objects.get_or_create(
+                plate_number=plate, defaults={&quot;brand&quot;: brand, &quot;model_name&quot;: model, &quot;color&quot;: color}
+            )[0]
+            for plate, brand, model, color in car_data
+        ]
+        owner_data = [
+            (&quot;oleg_belov&quot;, &quot;Олег&quot;, &quot;Белов&quot;, &quot;русский&quot;, 2024, (0, 1)),
+            (&quot;irina_lebedeva&quot;, &quot;Ирина&quot;, &quot;Лебедева&quot;, &quot;русская&quot;, 2024, (2,)),
+            (&quot;anton_kotov&quot;, &quot;Антон&quot;, &quot;Котов&quot;, &quot;русский&quot;, 2024, (3, 4)),
+            (&quot;vera_fomina&quot;, &quot;Вера&quot;, &quot;Фомина&quot;, &quot;русская&quot;, 2025, (0, 2)),
+            (&quot;dmitry_volkov&quot;, &quot;Дмитрий&quot;, &quot;Волков&quot;, &quot;русский&quot;, 2025, (1,)),
+            (&quot;nina_zorina&quot;, &quot;Нина&quot;, &quot;Зорина&quot;, &quot;русская&quot;, 2025, (3, 4)),
+        ]
+        owners = []
+        for index, (username, name, surname, nationality, year, car_indexes) in enumerate(owner_data, 1):
+            details = {
+                &quot;passport_number&quot;: f&quot;0000 {index:06}&quot;,
+                &quot;home_address&quot;: f&quot;Санкт-Петербург, ул. Учебная, д. {index}&quot;,
+                &quot;nationality&quot;: nationality,
+            }
+            owner, created = CarOwner.objects.get_or_create(
+                username=username, defaults={&quot;first_name&quot;: name, &quot;last_name&quot;: surname, **details}
+            )
+            if created:
+                owner.set_unusable_password()
+                owner.save(update_fields=[&quot;password&quot;])
+            elif (owner.first_name, owner.last_name) == (name, surname) and not owner.has_usable_password():
+                missing = {key: value for key, value in details.items() if not getattr(owner, key)}
+                if missing:
+                    CarOwner.objects.filter(pk=owner.pk).update(**missing)
+            owners.append(owner.pk)
+            DrivingLicense.objects.get_or_create(
+                number=f&quot;780001{index:04}&quot;,
+                defaults={&quot;owner&quot;: owner, &quot;category&quot;: &quot;B&quot;, &quot;issue_date&quot;: date(2017 + index, 4, 12)},
+            )
+            for car_index in car_indexes:
+                Ownership.objects.get_or_create(
+                    owner=owner, car=cars[car_index], start_date=date(year, 1, 15),
+                    defaults={&quot;end_date&quot;: date(year, 12, 20)},
+                )
+        return owners, [car.pk for car in cars]
+</code></pre>
+<h2 id="_2">Результат</h2>
+<p>Ниже приведён вывод одного запуска на чистой базе. При повторном запуске выбранный ID и номер удостоверения могут отличаться.</p>
+<pre><code class="language-text">Задание 1. Созданные владельцы, удостоверения и автомобили
+Олег Белов | 7800010001 | Kia Rio (М102КС178), Toyota Corolla (М101КС178)
+Дмитрий Волков | 7800010005 | Kia Rio (М102КС178)
+Нина Зорина | 7800010006 | Lada Granta (М105КС178), Toyota Camry (М104КС178)
+Антон Котов | 7800010003 | Lada Granta (М105КС178), Toyota Camry (М104КС178)
+Ирина Лебедева | 7800010002 | Lada Vesta (М103КС178)
+Вера Фомина | 7800010004 | Lada Vesta (М103КС178), Toyota Corolla (М101КС178)
+
+Задание 2. Фильтрация
+Toyota: Toyota Camry (М104КС178), Toyota Corolla (М101КС178)
+Водители по имени Олег: Олег Белов
+Удостоверение водителя ID 5: 7800010005 — Дмитрий Волков
+Владельцы красных машин: Олег Белов, Дмитрий Волков, Нина Зорина, Антон Котов
+Начало владения в 2024 году: Олег Белов, Антон Котов, Ирина Лебедева
+
+Задание 3. Агрегация и аннотация
+Самая ранняя выдача удостоверения: 2018-04-12
+Самая поздняя дата окончания владения Corolla: 2025-12-20
+Количество автомобилей каждого владельца: Олег Белов: 2, Ирина Лебедева: 1, Антон Котов: 2, Вера Фомина: 2, Дмитрий Волков: 1, Нина Зорина: 2
+Количество автомобилей каждой марки: Kia: 1, Lada: 2, Toyota: 2
+Владельцы по дате выдачи удостоверения: Олег Белов: 2018-04-12, Ирина Лебедева: 2019-04-12, Антон Котов: 2020-04-12, Вера Фомина: 2021-04-12, Дмитрий Волков: 2022-04-12, Нина Зорина: 2023-04-12
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

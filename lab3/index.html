@@ -1,0 +1,1504 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://rachektor.github.io/ITMO_ICT_WebDevelopment_2026-2027/lab3/">
+      
+      
+        <link rel="prev" href="../practice32/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Отчёт - Веб-программирование — Абулашвили Рамзес, K3339</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-rest-api" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href=".." title="Веб-программирование — Абулашвили Рамзес, K3339" class="md-header__button md-logo" aria-label="Веб-программирование — Абулашвили Рамзес, K3339" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование — Абулашвили Рамзес, K3339
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Отчёт
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Веб-программирование — Абулашвили Рамзес, K3339" class="md-nav__button md-logo" aria-label="Веб-программирование — Абулашвили Рамзес, K3339" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование — Абулашвили Рамзес, K3339
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1. Работа с сокетами
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР1. Работа с сокетами
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практики Django
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Практики Django
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика 2.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика 2.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика 2.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2. Простой сайт на Django
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР2. Простой сайт на Django
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практики Django REST Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Практики Django REST Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика 3.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practice32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практика 3.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР3. REST API зоопарка
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР3. REST API зоопарка
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вход и права доступа
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Операции с данными
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Операции с данными">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Создание животного
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вложенные записи
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пересадка, смена рациона и аренда
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аналитические запросы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Аналитические запросы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результаты на учебных данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практические работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вход и права доступа
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Операции с данными
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Операции с данными">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Создание животного
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вложенные записи
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пересадка, смена рациона и аренда
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аналитические запросы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Аналитические запросы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результаты на учебных данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практические работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="3-rest-api">Лабораторная работа 3. REST API зоопарка</h1>
+<p>Абулашвили Рамзес, K3339. Вариант 19.</p>
+<p>Сервис ведёт учёт животных, вольеров, рационов, сотрудников и аренды. Модель описана средствами Django ORM, данные хранятся в PostgreSQL. Запросы обрабатывает Django REST Framework, а регистрацию и вход по токену обеспечивает Djoser.</p>
+<h2 id="_1">Модель данных</h2>
+<p><a href="../images/lab3/zoo-erd.png">Открыть ER-схему в полном размере</a>.</p>
+<p><img alt="ER-схема зоопарка в pgAdmin" src="../images/lab3/zoo-erd.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Таблицы</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>animal</code>, <code>habitat</code>, <code>department</code></td>
+<td>У животного есть инвентарный номер, имя, дата рождения, пол, категория, группа для отчётности и тип владения. У каждого животного один отдел и одна зона обитания.</td>
+</tr>
+<tr>
+<td><code>building</code>, <code>enclosure</code>, <code>placement</code></td>
+<td>Здание принадлежит отделу. Вольер закреплён за отделом и может находиться в здании. Записи размещения содержат периоды пребывания животного в вольере.</td>
+</tr>
+<tr>
+<td><code>diet_type</code>, <code>diet</code>, <code>diet_assignment</code></td>
+<td>В каждом типе может быть несколько рационов. Назначение хранит период применения выбранного рациона.</td>
+</tr>
+<tr>
+<td><code>wintering_site</code>, <code>bird_migration</code>, <code>reptile_profile</code></td>
+<td>Для птиц сохраняются место и даты зимовки. В карточке рептилии хранится нормальная температура и при наличии период спячки.</td>
+</tr>
+<tr>
+<td><code>employee</code>, <code>animal_employee</code></td>
+<td>Смотрители и ветеринары находятся в одном справочнике с полем роли. Связь с животными устроена как «многие ко многим».</td>
+</tr>
+<tr>
+<td><code>zoo</code>, <code>lease</code>, <code>purchase</code></td>
+<td>Для аренды указываются другой зоопарк, направление, даты и стоимость за весь договор. Для покупки фиксируются организация-продавец и дата поступления.</td>
+</tr>
+</tbody>
+</table>
+<p>Номер вольера уникален в пределах отдела. В вольере с <code>shared=false</code> одновременно может жить только одно животное. У одного животного не могут пересекаться два размещения, два назначения рациона, две зимовки или два договора аренды. Начальная и конечная даты включены в период. У размещения и рациона можно оставить дату окончания пустой.</p>
+<h2 id="_2">Запуск</h2>
+<p>Для приложения нужна база PostgreSQL <code>web_lab_3_zoo</code>. В ней от имени владельца базы выполните <code>CREATE SCHEMA IF NOT EXISTS zoo;</code>. В каталоге <code>laboratory_work_3</code> рядом с <code>manage.py</code> создайте локальный файл <code>database.local.json</code>, указав параметры своего подключения.</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;web_lab_3_zoo&quot;,
+  &quot;host&quot;: &quot;127.0.0.1&quot;,
+  &quot;port&quot;: 5432,
+  &quot;user&quot;: &quot;postgres&quot;,
+  &quot;password&quot;: &quot;&lt;пароль PostgreSQL&gt;&quot;
+}
+</code></pre>
+<p>В каталоге проекта выполните команды в виртуальном окружении Python 3.12.</p>
+<pre><code class="language-console">python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo
+python manage.py createsuperuser
+python manage.py runserver 127.0.0.1:8005
+</code></pre>
+<p>Команда <code>seed_demo</code> необязательна. Её запускают один раз в пустой базе для воспроизведения примеров ниже. При обновлении заполненной базы достаточно <code>migrate</code>. Файл подключения остаётся на компьютере.</p>
+<p>На главной странице <code>http://127.0.0.1:8005/</code> можно войти через браузер, открыть список или карточку любого из 17 ресурсов и выбрать дату отчёта. Идентификатор записи берётся из поля <code>id</code> в списке. Для просмотра документации по локальной ссылке из меню запустите в корне сайта <code>python -m pip install -r requirements-docs.txt</code>, затем <code>python -m mkdocs serve -a 127.0.0.1:8004</code>.</p>
+<h2 id="_3">Вход и права доступа</h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Путь</th>
+<th>Тело запроса</th>
+<th>Ответ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/users/</code></td>
+<td><code>username</code>, <code>password</code>, <code>email</code> (необязательно)</td>
+<td><code>201</code>, данные нового пользователя</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/token/login/</code></td>
+<td><code>username</code>, <code>password</code></td>
+<td><code>200</code>, поле <code>auth_token</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/auth/users/me/</code></td>
+<td>—</td>
+<td><code>200</code>, данные текущего пользователя</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/token/logout/</code></td>
+<td>—</td>
+<td><code>204</code>, токен удалён</td>
+</tr>
+</tbody>
+</table>
+<p>Зарегистрированный пользователь может читать записи зоопарка и отчёты. Для записи и доступа к полному справочнику сотрудников с контактами нужен флаг <code>is_staff</code>. В карточке животного у каждого сотрудника видны только ID, ФИО и роль.</p>
+<p>В браузере ссылки с пометкой POST открывают форму DRF. Для входа из клиента API отправьте данные учётной записи и используйте значение <code>auth_token</code> из ответа в следующем запросе.</p>
+<pre><code class="language-http">POST /api/auth/token/login/
+Content-Type: application/json
+
+{&quot;username&quot;: &quot;zoo_reader&quot;, &quot;password&quot;: &quot;&lt;пароль пользователя&gt;&quot;}
+</code></pre>
+<pre><code class="language-http">GET /api/auth/users/me/
+Authorization: Token &lt;auth_token&gt;
+</code></pre>
+<h2 id="_4">Операции с данными</h2>
+<p>Первые два запроса возвращают список доступных адресов. Далее приведены общие операции для каждого ресурса.</p>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Путь</th>
+<th>Параметры или тело</th>
+<th>Ответ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/</code></td>
+<td>—</td>
+<td><code>200</code>, ссылки на ресурсы, отчёты и авторизацию</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/reports/</code></td>
+<td>—</td>
+<td><code>200</code>, ссылки на шесть аналитических запросов</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/&lt;ресурс&gt;/</code></td>
+<td>—</td>
+<td><code>200</code>, массив записей</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/&lt;ресурс&gt;/</code></td>
+<td>Поля новой записи в JSON</td>
+<td><code>201</code>, созданная запись</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/&lt;ресурс&gt;/&lt;id&gt;/</code></td>
+<td><code>id</code> в пути</td>
+<td><code>200</code>, карточка</td>
+</tr>
+<tr>
+<td>PUT, PATCH</td>
+<td><code>/api/&lt;ресурс&gt;/&lt;id&gt;/</code></td>
+<td>Полная запись для PUT, изменяемые поля для PATCH</td>
+<td><code>200</code>, изменённая запись</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/api/&lt;ресурс&gt;/&lt;id&gt;/</code></td>
+<td><code>id</code> в пути</td>
+<td><code>204</code></td>
+</tr>
+</tbody>
+</table>
+<p>Внешние ключи передаются как числовые идентификаторы. Формат дат — <code>ГГГГ-ММ-ДД</code>. Ошибки данных дают код <code>400</code>, отсутствие авторизации — <code>401</code>, недостаточные права — <code>403</code>, отсутствующий объект — <code>404</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Список и создание</th>
+<th>Карточка</th>
+<th>Поля записи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/animals/</code></td>
+<td><code>/api/animals/&lt;id&gt;/</code></td>
+<td><code>habitat</code>, <code>department</code>, <code>number</code>, <code>name</code>, <code>birth_date</code>, <code>sex</code> (<code>male</code>, <code>female</code>), <code>kind</code> (<code>mammal</code>, <code>bird</code>, <code>reptile</code>, <code>other</code>), <code>group_name</code>, <code>ownership</code> (<code>owned</code>, <code>leased</code>). Для POST см. раздел ниже</td>
+</tr>
+<tr>
+<td><code>/api/habitats/</code></td>
+<td><code>/api/habitats/&lt;id&gt;/</code></td>
+<td><code>name</code>, <code>continent</code>, <code>country</code>, <code>description</code></td>
+</tr>
+<tr>
+<td><code>/api/departments/</code></td>
+<td><code>/api/departments/&lt;id&gt;/</code></td>
+<td><code>name</code></td>
+</tr>
+<tr>
+<td><code>/api/buildings/</code></td>
+<td><code>/api/buildings/&lt;id&gt;/</code></td>
+<td><code>department</code>, <code>name</code>, <code>season</code> (<code>summer</code>, <code>winter</code>)</td>
+</tr>
+<tr>
+<td><code>/api/enclosures/</code></td>
+<td><code>/api/enclosures/&lt;id&gt;/</code></td>
+<td><code>department</code>, <code>number</code>, необязательные <code>building</code>, <code>shared</code>, <code>isolated</code>, <code>pool</code>, <code>indoor_room</code>, <code>equipment</code></td>
+</tr>
+<tr>
+<td><code>/api/placements/</code></td>
+<td><code>/api/placements/&lt;id&gt;/</code></td>
+<td><code>animal</code>, <code>enclosure</code>, <code>start_date</code>, необязательное <code>end_date</code></td>
+</tr>
+<tr>
+<td><code>/api/diet-types/</code></td>
+<td><code>/api/diet-types/&lt;id&gt;/</code></td>
+<td><code>name</code></td>
+</tr>
+<tr>
+<td><code>/api/diets/</code></td>
+<td><code>/api/diets/&lt;id&gt;/</code></td>
+<td><code>type</code>, <code>number</code>, <code>name</code>, <code>contents</code></td>
+</tr>
+<tr>
+<td><code>/api/diet-assignments/</code></td>
+<td><code>/api/diet-assignments/&lt;id&gt;/</code></td>
+<td><code>animal</code>, <code>diet</code>, <code>start_date</code>, необязательное <code>end_date</code></td>
+</tr>
+<tr>
+<td><code>/api/wintering-sites/</code></td>
+<td><code>/api/wintering-sites/&lt;id&gt;/</code></td>
+<td><code>code</code>, <code>country</code></td>
+</tr>
+<tr>
+<td><code>/api/bird-migrations/</code></td>
+<td><code>/api/bird-migrations/&lt;id&gt;/</code></td>
+<td><code>animal</code>, <code>site</code>, <code>departure_date</code>, <code>arrival_date</code></td>
+</tr>
+<tr>
+<td><code>/api/reptile-profiles/</code></td>
+<td><code>/api/reptile-profiles/&lt;id&gt;/</code></td>
+<td><code>animal</code>, <code>normal_temperature</code> в °C, необязательная пара <code>hibernation_start</code>, <code>hibernation_end</code></td>
+</tr>
+<tr>
+<td><code>/api/employees/</code></td>
+<td><code>/api/employees/&lt;id&gt;/</code></td>
+<td><code>personnel_number</code>, <code>full_name</code>, <code>birth_date</code>, <code>role</code> (<code>keeper</code>, <code>veterinarian</code>), <code>phone</code>, необязательное <code>email</code></td>
+</tr>
+<tr>
+<td><code>/api/animal-employees/</code></td>
+<td><code>/api/animal-employees/&lt;id&gt;/</code></td>
+<td><code>animal</code>, <code>employee</code></td>
+</tr>
+<tr>
+<td><code>/api/zoos/</code></td>
+<td><code>/api/zoos/&lt;id&gt;/</code></td>
+<td><code>name</code>, <code>city</code></td>
+</tr>
+<tr>
+<td><code>/api/leases/</code></td>
+<td><code>/api/leases/&lt;id&gt;/</code></td>
+<td><code>zoo</code>, <code>animal</code>, <code>direction</code> (<code>incoming</code>, <code>outgoing</code>), <code>start_date</code>, <code>end_date</code>, <code>total_cost</code></td>
+</tr>
+<tr>
+<td><code>/api/purchases/</code></td>
+<td><code>/api/purchases/&lt;id&gt;/</code></td>
+<td><code>animal</code>, <code>received_on</code>, <code>seller</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_5">Создание животного</h3>
+<p>При добавлении животного вместе с основными полями передаются ID вольера и рациона и список ID как минимум двух разных смотрителей. Дата поступления <code>start_date</code> по умолчанию равна сегодняшней. С этой даты начинаются размещение и кормление. В этом примере используется свободный вольер Х-03 из исходного набора данных.</p>
+<pre><code class="language-http">POST /api/animals/
+Authorization: Token &lt;токен&gt;
+Content-Type: application/json
+
+{
+  &quot;number&quot;: &quot;A-009&quot;, &quot;name&quot;: &quot;Север&quot;, &quot;birth_date&quot;: &quot;2022-05-20&quot;,
+  &quot;sex&quot;: &quot;male&quot;, &quot;kind&quot;: &quot;mammal&quot;, &quot;group_name&quot;: &quot;Хищники&quot;,
+  &quot;habitat&quot;: 1, &quot;department&quot;: 1, &quot;ownership&quot;: &quot;owned&quot;,
+  &quot;enclosure&quot;: 3, &quot;diet&quot;: 1, &quot;keepers&quot;: [1, 2]
+}
+</code></pre>
+<p>При <code>ownership="leased"</code> нужны также зоопарк-владелец <code>zoo</code>, последний день аренды <code>end_date</code> и стоимость <code>total_cost</code>. Договор действует с даты поступления и должен охватывать текущую дату. Запись животного, назначения и договор сохраняются одной транзакцией. Если вольер занят или находится в другом отделе, вся операция отменяется.</p>
+<p>После создания связанные записи редактируются через соответствующие ресурсы. Смена роли и удаление сотрудника проверяются так же, как изменение назначения. У животного должны оставаться минимум два смотрителя, действующий рацион и размещение или исходящая аренда. Ветеринары учитываются отдельно. Даты событий проверяются относительно даты рождения.</p>
+<h3 id="_6">Вложенные записи</h3>
+<ul>
+<li><code>GET /api/departments/1/</code> возвращает карточку отдела и массив <code>enclosures</code>. Это связь «один ко многим».</li>
+<li><code>GET /api/animals/1/</code> возвращает карточку животного и массив <code>employees</code>. Это связь «многие ко многим» через <code>AnimalEmployee</code>.</li>
+</ul>
+<pre><code class="language-python">class DepartmentDetailSerializer(DepartmentSerializer):
+    enclosures = EnclosureSerializer(many=True, read_only=True)
+
+
+class AnimalDetailSerializer(AnimalSerializer):
+    employees = AssignedEmployeeSerializer(many=True, read_only=True)
+
+    class Meta(AnimalSerializer.Meta):
+        fields = &quot;__all__&quot;
+        exclude = None
+</code></pre>
+<h3 id="_7">Пересадка, смена рациона и аренда</h3>
+<p>Примеры создания животного и пересадки используют один свободный вольер. Выполняйте их независимо на исходных учебных данных. Для пересадки Тумана 15 декабря в вольер того же отдела передаётся <code>replace_current=true</code>. При успешной проверке API закрывает прежнее размещение 14 декабря и создаёт новое. Сохранённая история позволяет получить отчёт на любую из этих дат.</p>
+<pre><code class="language-http">POST /api/placements/
+Authorization: Token &lt;токен&gt;
+Content-Type: application/json
+
+{&quot;animal&quot;: 1, &quot;enclosure&quot;: 3, &quot;start_date&quot;: &quot;2026-12-15&quot;, &quot;replace_current&quot;: true}
+</code></pre>
+<p>Тот же флаг доступен при <code>POST /api/diet-assignments/</code> для смены рациона. Для замены новый период должен действовать сегодня и начинаться позднее прежнего. Чтобы запланировать пересадку заранее, можно через PATCH указать последний день текущего размещения и создать следующее со дня, который идёт за ним.</p>
+<p>Исходящая аренда возможна для собственного животного. Она исключает пребывание в местном вольере на те же даты. При создании договора на сегодня или будущее <code>release_enclosure=true</code> закрывает более раннее размещение накануне передачи. После возврата добавляется новое размещение. Направление договора проверяется и для будущих дат.</p>
+<h2 id="_8">Аналитические запросы</h2>
+<p>При успешном выполнении API возвращает код <code>200</code>. Параметр <code>date</code> можно опустить, тогда используется текущая дата. В списке отчётов ссылка на соседей открывает пример для существующего животного. Для выбора другого ID на главной странице есть поле «ID животного». Если база пуста, ссылка сразу ведёт к этой форме.</p>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Путь</th>
+<th>Параметр</th>
+<th>Ответ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/reports/department-counts/</code></td>
+<td>—</td>
+<td>Массив отделов с <code>id</code>, <code>name</code> и количеством животных <code>animal_count</code>, включая пустые отделы</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/reports/shared-animals/</code></td>
+<td><code>date</code></td>
+<td>Животные, размещённые в общих вольерах</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/reports/animals/&lt;id&gt;/building-neighbors/</code></td>
+<td><code>id</code> в пути, <code>date</code></td>
+<td>Другие животные в том же здании. Если здание не указано или размещения нет, возвращается пустой массив.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/reports/empty-enclosures/</code></td>
+<td><code>date</code></td>
+<td>Вольеры без действующего размещения</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/reports/incoming-leases/</code></td>
+<td><code>date</code></td>
+<td>Дата и массив <code>by_zoo</code> с числом арендованных животных и суммой по каждому зоопарку</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/reports/outgoing-leases/</code></td>
+<td><code>date</code></td>
+<td>Дата, массивы <code>by_group</code> и <code>by_zoo</code>, а также общие количество и стоимость в <code>total</code></td>
+</tr>
+</tbody>
+</table>
+<p>Численность отдела считается по принадлежности животных к нему. Восемь карточек включают двух животных, временно переданных партнёрам. На 9 декабря 2026 года на территории зоопарка находятся шесть животных. Вольер считается общим по признаку <code>shared</code>, даже когда в нём остался один обитатель.</p>
+<p>Группировка по зоопарку использует идентификатор. Количество считается по уникальным животным, а стоимость суммируется по действующим договорам.</p>
+<pre><code class="language-python">def totals_by_zoo(leases):
+    rows = leases.values(&quot;zoo_id&quot;, &quot;zoo__name&quot;).annotate(**lease_totals()).order_by(&quot;zoo__name&quot;, &quot;zoo_id&quot;)
+    return data.LeaseZooTotalSerializer(rows, many=True).data
+</code></pre>
+<h3 id="_9">Результаты на учебных данных</h3>
+<p>На 9 декабря 2026 года в общих вольерах находятся Туман, Искра, Рассвет и Серебро. У Тумана два соседа по зданию, Искра и Рыжик. Пусты вольеры Х-03 и П-02. Отчёт по отделам показывает четыре животных у хищников, три у птиц, одно у рептилий и ноль у грызунов.</p>
+<p>Входящая аренда на эту дату включает двух животных из Северного зоопарка на общую сумму 80 000,00. Запрос <code>GET /api/reports/outgoing-leases/?date=2026-12-09</code> возвращает следующий результат.</p>
+<pre><code class="language-json">{
+  &quot;date&quot;: &quot;2026-12-09&quot;,
+  &quot;by_group&quot;: [
+    {
+      &quot;animal_count&quot;: 1,
+      &quot;total_cost&quot;: &quot;30000.00&quot;,
+      &quot;group_name&quot;: &quot;Птицы&quot;
+    },
+    {
+      &quot;animal_count&quot;: 1,
+      &quot;total_cost&quot;: &quot;60000.00&quot;,
+      &quot;group_name&quot;: &quot;Хищники&quot;
+    }
+  ],
+  &quot;by_zoo&quot;: [
+    {
+      &quot;animal_count&quot;: 1,
+      &quot;total_cost&quot;: &quot;60000.00&quot;,
+      &quot;zoo_id&quot;: 2,
+      &quot;zoo_name&quot;: &quot;Речной зоопарк&quot;
+    },
+    {
+      &quot;animal_count&quot;: 1,
+      &quot;total_cost&quot;: &quot;30000.00&quot;,
+      &quot;zoo_id&quot;: 1,
+      &quot;zoo_name&quot;: &quot;Северный зоопарк&quot;
+    }
+  ],
+  &quot;total&quot;: {
+    &quot;animal_count&quot;: 2,
+    &quot;total_cost&quot;: &quot;90000.00&quot;
+  }
+}
+</code></pre>
+<h2 id="_10">Практические работы</h2>
+<ul>
+<li><a href="../practice31/">Практика 3.1. Запросы Django ORM</a></li>
+<li><a href="../practice32/">Практика 3.2. Представления и сериализаторы DRF</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
